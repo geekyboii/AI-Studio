@@ -15,7 +15,7 @@ function Navbar() {
   ];
 
   return (
-    <nav className="bg-[#110c17] border-b border-[#3c2a4f] p-4">
+    <nav className="bg-[#0f172a] border-b border-[#334155] p-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="text-xl font-bold text-white flex items-center">
           <span className="text-gradient">FinanceOS</span>
@@ -29,8 +29,8 @@ function Navbar() {
                 to={link.path}
                 className={`transition-colors ${
                   isActive
-                    ? 'text-[#f94caf] font-semibold'
-                    : 'text-[#dad1e6] hover:text-white'
+                    ? 'text-blue-400 font-semibold'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -46,7 +46,7 @@ function Navbar() {
 // Layout Component
 function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#110c17] text-[#dad1e6] font-sans">
+    <div className="min-h-screen bg-[#0f172a] text-slate-200 font-sans">
       <Navbar />
       <main className="max-w-7xl mx-auto p-6">
         {children}

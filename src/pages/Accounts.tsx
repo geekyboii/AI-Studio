@@ -1,8 +1,23 @@
-import React from 'react';
-import { accountsData } from '../data/mockData';
+import React, { useEffect, useState } from 'react';
 import { CreditCard, Landmark, PiggyBank, TrendingUp } from 'lucide-react';
 
 export default function Accounts() {
+  const [accounts, setAccounts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('http://localhost:3001/api/accounts')
+      .then(res => res.json())
+      .then(data => {
+        setAccounts(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("Failed to fetch accounts", err);
+        setLoading(false);
+      });
+  }, []);
+
   const getIconForType = (type: string) => {
     switch (type) {
       case 'Checking': return <Landmark className="h-6 w-6 text-blue-400" />;
@@ -23,10 +38,12 @@ export default function Accounts() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {accountsData.map((account) => (
+        {loading ? (
+          <div className="text-white">Loading accounts...</div>
+        ) : accounts.map((account) => (
           <div key={account.id} className="card-glow p-6 rounded-xl flex items-center justify-between hover:-translate-y-1 transition-transform cursor-pointer">
             <div className="flex items-center space-x-4">
-              <div className="p-3 bg-[#2a1b38] rounded-lg">
+              <div className="p-3 bg-slate-700 rounded-lg">
                 {getIconForType(account.type)}
               </div>
               <div>
