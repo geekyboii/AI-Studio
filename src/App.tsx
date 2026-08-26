@@ -1,37 +1,71 @@
 import React from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Summary } from './components/Summary';
-import { CoreSkills } from './components/CoreSkills';
-import { Achievements } from './components/Achievements';
-import { Certifications } from './components/Certifications';
-import { CareerJourney } from './components/CareerJourney';
-import { RoleSpotlights } from './components/RoleSpotlights';
-import { Education } from './components/Education';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import Accounts from './pages/Accounts';
+import Transactions from './pages/Transactions';
 
+// Simple Navigation Component
+function Navbar() {
+  const location = useLocation();
+
+  const navLinks = [
+    { name: 'Dashboard', path: '/' },
+    { name: 'Accounts', path: '/accounts' },
+    { name: 'Transactions', path: '/transactions' },
+  ];
+
+  return (
+    <nav className="bg-[#0f172a] border-b border-[#334155] p-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <Link to="/" className="text-xl font-bold text-white flex items-center">
+          <span className="text-gradient">FinanceOS</span>
+        </Link>
+        <div className="flex space-x-6">
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.path;
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`transition-colors ${
+                  isActive
+                    ? 'text-blue-400 font-semibold'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// Layout Component
+function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen bg-[#0f172a] text-slate-200 font-sans">
+      <Navbar />
+      <main className="max-w-7xl mx-auto p-6">
+        {children}
+      </main>
+    </div>
+  );
+}
+
+// App Component with Routing
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#110c17] text-[#dad1e6] font-sans antialiased selection:bg-[#f94caf] selection:text-black">
-      {/* Navigation */}
-      <Navbar />
-
-      {/* Main Sections */}
-      <main>
-        <Hero />
-        <Summary />
-        <CoreSkills />
-        <Achievements />
-        <Certifications />
-        <CareerJourney />
-        <RoleSpotlights />
-        <Education />
-        <ContactSection />
-      </main>
-
-      {/* Footer */}
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/accounts" element={<Accounts />} />
+          <Route path="/transactions" element={<Transactions />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   );
 }
